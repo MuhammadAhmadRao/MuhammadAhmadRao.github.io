@@ -826,4 +826,28 @@ built with:
   }
 
   initFiverrLinks();
+
+  // =========================================================================
+  // 14. Hero Wordmark VariableProximity Effect (React Bits port)
+  // =========================================================================
+  const heroTitleEl = document.getElementById("hero-title");
+  const heroContentEl = document.querySelector(".hero-content");
+  if (heroTitleEl && typeof window.initVariableProximity === "function") {
+    const vpHandle = window.initVariableProximity(heroTitleEl, {
+      label: "ahmad",
+      fromFontVariationSettings: "'wght' 650, 'opsz' 14",
+      toFontVariationSettings: "'wght' 1000, 'opsz' 40",
+      container: heroContentEl,
+      radius: 180,
+      falloff: "gaussian",
+      smoothing: 0.5,
+      scale: 1.18,
+      lift: 0,
+      idleWave: false
+    });
+
+    if (boringTrigger && vpHandle) {
+      boringTrigger.addEventListener("click", () => vpHandle.refresh());
+    }
+  }
 });
